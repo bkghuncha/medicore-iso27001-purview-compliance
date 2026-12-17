@@ -31,6 +31,9 @@ This methodology establishes a repeatable, consistent, and objective process for
 * **Scores 5 – 9 (Low-Moderate):** Requires targeted operational monitoring or management sign-off.
 * **Scores ≤ 4 (Low):** Within MediCore’s risk appetite; accepted and reviewed annually.
 
+### Risk Acceptance Threshold Statement
+All 10 inherent risk scores in the MediCore Risk Register range from 10 to 20 (R-10 = 10 minimum; R-01 and R-02 = 20 maximum). Every inherent score meets or exceeds the risk appetite treatment threshold of ≥ 10. Therefore, all 10 risks require formal treatment plans; zero risks are marked "Accepted without treatment." Any future risk scored ≤ 9 may be formally accepted by the relevant Risk Owner and recorded in the Risk Register with justification.
+
 ## 3. Assessment Procedure & Review Cadence
 1. **Asset & Data Flow Identification:** Map core clinical and billing flows (`Clinical-Results`, `Insurance-Claims`, Exchange Online).
 2. **Inherent Risk Scoring:** Score Likelihood and Impact against MediCore’s "organic baseline" (acknowledging existing Entra MFA/Intune controls, prior to Purview remediation).
