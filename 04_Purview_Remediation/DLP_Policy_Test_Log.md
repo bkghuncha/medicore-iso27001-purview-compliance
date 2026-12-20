@@ -27,3 +27,8 @@
 | **Rule Condition Ordering** | Purview DLP requires `Content is shared with people outside your organization` as the top-level primary `AND` condition before grouped SIT rules. | Placed external sharing condition first with top-level `AND`, grouping `MediCore-MRN-Pattern` `OR` `U.S. SSN` underneath. | Clean rule evaluation across Exchange and SharePoint. |
 | **Pre-Existing Tenant B2B Guest** | Existing tenant guest account (`bkghuncha@gmail.com`) resolved as an internal directory guest object during initial share check. | Verified external sharing restriction using a non-directory external recipient (`nagina.educareer@gmail.com`) and removed test guest grants. | Confirmed true external boundary enforcement. |
 | **Benign Internal Memo (`Negative_Control_Office_Memo.docx`)** | Evaluated by `MediCore-SharePoint-ExternalBlock` during 26-item simulation crawl. | None required — file lacked `MediCore-Restricted-ePHI` label and clinical identifiers. | **0 false positives.** |
+
+## Post-Gate 4 Compliance Score Delta
+- Baseline (Gate 1): 56% overall; Your points = 0/1,812; Microsoft-managed = 2,372/2,408.
+- Post-Gate 4: 63% overall (2,669/4,220); Your points = 297/1,812; Microsoft-managed = 2,372/2,408.
+- Evidence: `Evidence_Screenshots/16_ComplianceManager_PostGate4_Progress.png`.
