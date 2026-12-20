@@ -42,3 +42,8 @@ To prevent disruption to clinical patient care or insurance claim processing, Me
 ## 5. Record Retention & Governance
 
 - This schedule is version-controlled in `04_Purview_Remediation/` and reviewed annually or upon significant change (new partner clinic, M365 Copilot rollout, or new data flow).
+
+
+### Post-Gate 4 Compliance Manager Progress
+![Post-Gate 4 Compliance Manager Score](Evidence_Screenshots/16_ComplianceManager_PostGate4_Progress.png)
+*Figure: Compliance Manager score increased to 63% overall, with customer-managed "Your points" rising from 0/1,812 to 297/1,812 after implementing MediCore sensitivity labels, DLP, and retention policies.*
