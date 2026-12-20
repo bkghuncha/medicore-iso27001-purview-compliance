@@ -32,7 +32,7 @@ To prevent disruption to clinical patient care or insurance claim processing, Me
 | **Dec 18, 2026 1:05 PM** | DLP match alert generated for `Dummy_Billing_Claim_Batch01.xlsx` in SharePoint. | `10_DLP_Enforcement_Blocked_Email.png` / alert screenshot | Alert ID `487ae223-d258-51ec-9800-08df5cdd7926`; severity Low; user `sohail@ghunchas.com`; policy `MediCore-SharePoint-ExternalBlock`. |
 | **Dec 18, 2026** | Tested external email with synthetic ePHI (`Patient Name: John Doe`, `MRN: MC-4821-903`, `Diagnosis: E11.9`). | Policy tip screenshot | Outlook policy tip: *"External transmission is blocked unless justified for authorized insurer processing."* |
 | **Dec 18, 2026** | Tested external email with labeled attachment `Dummy_Billing_Claim_Batch01.xlsx`. | Attachment block screenshot | "Incompatible sensitivity…" warning + red icon; "Recipients can't access links" modal with **Send anyway / Don't send**. |
-
+| **Post-Gate 4** | Reviewed updated Compliance Manager customer-managed score after Stage 3–4 controls (labels, DLP, retention) were implemented. | `16_ComplianceManager_PostGate4_Progress.png` | **63% overall (2,669/4,220); Your points: 297/1,812** (up from 0/1,812 baseline); Microsoft-managed: 2,372/2,408. |
 ## 4. Enforcement Decision & Override Path
 
 - **Decision:** After simulation and tuning completed with 0 unresolved false positives on the synthetic corpus, policies were moved to enforcement for the scoped MediCore test accounts and sites.
