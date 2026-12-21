@@ -1,0 +1,31 @@
+# MediCore Cross-Artifact Consistency & Audit Verification Check
+
+* **Document ID:** `AUD-CHK-001` | **Verification Date:** December 21, 2026 | **Verified By:** Compliance & Privacy Lead & Independent Simulated Internal Auditor
+* **Scope:** End-to-end numerical, identifier, and control-status alignment across `01_Context_and_Scope/`, `02_Risk_and_SoA/`, `03_Policies_and_SOPs/`, `04_Purview_Remediation/`, `05_ISO27701_Privacy_Processor/`, `06_Audit_and_Improvement/`, `07_Final_Portfolio_Report/`, `README.md`, and the Master Evidence Pack (`.docx` / `.pdf`).
+
+---
+
+## 1. Cross-Artifact Verification Matrix
+
+| Audit Verification Item | Required / Canonical Value | Artifacts Checked | Verification Result & Notes | Status |
+|---|---|---|---|---|
+| **Risk Identifiers (`IDs`)** | **`R-01` to `R-10` only** (zero `RSK-01` or stray IDs) | `Risk_Assessment_Register_6.1.2.xlsx`, `Risk_Treatment_Plan_6.1.3.xlsx`, `Statement_of_Applicability_SoA.xlsx`, `MediCore_DPIA_2page.md`, `Internal_Audit_Report.md`, `Executive_Report_MediCore.md`, Master Evidence Pack | Verified `10/10` risks use canonical IDs `R-01` through `R-10` across all Excel sheets, Markdown files, and Word/PDF report. | **Verified** |
+| **Risk Acceptance Threshold** | **`>= 10`** (`10/10` treated; `0` accepted without treatment; residual `4–5`) | Risk Methodology, `Risk_Assessment_Register_6.1.2.xlsx`, `Risk_Treatment_Plan_6.1.3.xlsx`, `Management_Review_Minutes_9.3.md`, `Executive_Report_MediCore.md`, Master Evidence Pack | Verified threshold `>= 10` applied consistently; all 10 risks (`12–16` inherent) treated down to `Low` (`4–5`). | **Verified** |
+| **Statement of Applicability (`SoA`) Total** | **`93` Total ISO/IEC 27001:2022 Annex A Controls** | `Statement_of_Applicability_SoA.xlsx` (Main & Summary tabs), `Executive_Report_MediCore.md`, `README.md`, Master Evidence Pack | Verified exact count of `93` Annex A controls (`37` Organizational, `8` People, `14` Physical, `34` Technological). | **Verified** |
+| **SoA Applicable Controls** | **`80` Applicable Controls** | `Statement_of_Applicability_SoA.xlsx` (Summary tab), `Executive_Report_MediCore.md`, `README.md`, Master Evidence Pack | Verified `80` controls marked `Applicable = Yes`. | **Verified** |
+| **SoA Excluded Controls** | **`13` Excluded Controls** (`5` physical data center + `8` custom SDLC) | `Statement_of_Applicability_SoA.xlsx` (Summary tab), `Executive_Report_MediCore.md`, `README.md`, Master Evidence Pack | Verified `13` exclusions (`A.7.1`–`A.7.5` cloud data center inheritance + `A.8.25`–`A.8.31`, `A.8.33` COTS SaaS no custom code). | **Verified** |
+| **SoA Implemented vs. Planned/Partial Counts** | **`18` Implemented** / **`62` Partially Implemented (Operational Roadmap)** (`18 + 62 = 80`) | `Statement_of_Applicability_SoA.xlsx` (Summary tab), `Executive_Report_MediCore.md` | Verified post-Gate 5 counts updated (`A.5.8`, `A.5.19`, `A.5.20`, `A.5.23`, `A.5.34` promoted to `Implemented`). | **Verified** |
+| **Compliance Manager Baseline Score** | **`56%` overall**; **`0 / 1,812` Your (customer) points** | Gate 1 Baseline Log, `DLP_Rollout_Schedule.md`, `Management_Review_Minutes_9.3.md`, `Executive_Report_MediCore.md`, `README.md`, Master Evidence Pack | Verified exact baseline figures (`56%` overall, `0/1,812` customer points) with non-certification disclaimer. | **Verified** |
+| **Compliance Manager Post-Gate 4 Score** | **`63%` overall**; **`297 / 1,812` Your points** (Microsoft-managed `2,372 / 2,408`) | `DLP_Rollout_Schedule.md`, `Management_Review_Minutes_9.3.md`, `Executive_Report_MediCore.md`, `README.md`, Master Evidence Pack | Verified exact post-Gate 4 improvement delta (`+7%` overall, `+297` customer points) with non-certification disclaimer. | **Verified** |
+| **`R-06` Non-Purview Control Note** | Explicitly documented as **non-Purview** (Entra Passwordless/MFA + Clear Desk SOP + walkthrough, not Purview screenshot) | `Risk_Assessment_Register_6.1.2.xlsx`, `Risk_Treatment_Plan_6.1.3.xlsx`, `Statement_of_Applicability_SoA.xlsx` (`A.7.7`), `Internal_Audit_Report.md`, `Executive_Report_MediCore.md` | Verified across all three risk/SoA workbooks and audit/executive reports. | **Verified** |
+| **`NC-01` & CAPA Closure Tracking** | `CAPA-01` logged with root cause, immediate correction, systemic action, effectiveness check, and target/verified dates | `Internal_Audit_Report.md` (`NC-01`) & `CAPA_Log_10.2.md` (`CAPA-01`–`CAPA-04`) | Verified full Clause 10.2 traceability for `NC-01` (`CAPA-01`) and Observations `OBS-01`–`OBS-03` (`CAPA-02`–`CAPA-04`). | **Verified** |
+| **Gate 5 Control & Risk Statuses** | `A.5.8`, `A.5.19`, `A.5.20`, `A.5.23`, `A.5.34` = **`Implemented`**; `R-08` & `R-09` = **`Treated – Residual Monitored / Implemented`** | `Statement_of_Applicability_SoA.xlsx`, `Risk_Assessment_Register_6.1.2.xlsx`, `Risk_Treatment_Plan_6.1.3.xlsx`, `Executive_Report_MediCore.md` | Verified Gate 5 updates applied before Gate 6 finalization. | **Verified** |
+| **ISO/IEC 27701 Version & 2025 Transition Note** | Built on **ISO/IEC 27701:2019** (extension); explicitly acknowledges **ISO/IEC 27701:2025** (Oct 2025 standalone standard, 3-year transition to **Oct 2028**) | `MediCore_DPA_2page.md`, `Subprocessor_Register_and_FlowDown_Matrix.md`, `README.md` | Verified transition acknowledgment present in Gate 5 Processor governance documents and root README. | **Verified** |
+| **Master Evidence Pack (`.docx`/`.pdf`) vs. Excel Consistency** | Identical risk IDs (`R-01`–`R-10`), threshold (`>= 10`), SoA counts (`93/80/13`), Compliance Manager scores (`56% → 63%`), and synthetic data disclaimer | `MediCore_ISO27001_Purview_Master_Evidence_Pack.docx` / `.pdf` vs. `02_Risk_and_SoA/*.xlsx` | Verified zero numerical drift between Word/PDF portfolio report and Excel registers. | **Verified** |
+
+---
+
+## 2. Final Sign-Off Statement
+All cross-artifact consistency checks passed with **zero numerical discrepancies** and **zero claims of formal accredited ISO certification**. The repository `medicore-iso27001-purview-compliance` is complete, internally consistent, and ready for executive, recruiter, and internal audit review.
+
+* **Verified By:** Compliance & Privacy Lead, MediCore Health Solutions | **Date:** December 21, 2026
