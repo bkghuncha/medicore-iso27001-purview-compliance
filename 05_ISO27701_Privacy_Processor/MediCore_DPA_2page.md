@@ -1,7 +1,7 @@
 # MediCore Data Processing Agreement (DPA) — ISO/IEC 27701:2019 Processor Addendum
 
 * **Document ID:** `LEG-DPA-001` | **Effective Date:** December 20, 2026 | **Version:** `1.0`
-* > **Standards Transition Note (ISO/IEC 27701:2019 → ISO/IEC 27701:2025):**  
+> **Standards Transition Note (ISO/IEC 27701:2019 → ISO/IEC 27701:2025):**  
 > This portfolio is built against **ISO/IEC 27701:2019** (extension structure to ISO/IEC 27001). **ISO/IEC 27701:2025** was published in October 2025 as a standalone PIMS standard with a 3-year transition period ending **October 2028**; MediCore’s processor control mapping (`Clause 5.2.1` / `Clause 8`) is structurally compatible with the 2025 standalone PII Processor requirements and will be formally re-mapped under MediCore's scheduled transition roadmap.
 
 * **Regulatory & Standards Baseline:** **ISO/IEC 27701:2019 Clause 5.2.1** (PII Processor Governance), **ISO/IEC 27001:2022 Annex A 5.19, 5.20, 5.34**, and **HIPAA Business Associate Requirements**
