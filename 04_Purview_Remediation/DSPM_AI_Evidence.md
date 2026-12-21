@@ -1,23 +1,36 @@
-# MediCore DSPM for AI Posture & Guardrail Evidence (Stage 5 — Task 5.3)
+# MediCore DSPM for AI & Microsoft 365 Copilot Guardrail Evidence
 
-* **Owner:** IT Security Lead & Compliance Lead
-* **ISO/IEC 27001:2022 & 27701:2019 Alignment:** Annex A 5.23 (Information security for use of cloud services), A.8.12 (Data leakage prevention), Risk `R-08`
-* **Evidence Screenshots:** `17_DSPM_AI_Posture_Overview.png`, `18_DSPM_AI_Risk_Remediation.png`
+* **Document ID:** `EVID-AI-001` | **Effective Date:** December 21, 2026 | **Owner:** IT Security Lead & Compliance & Privacy Lead
+* **Standards Alignment:** **ISO/IEC 27001:2022 Annex A 5.23, 8.12, 8.23** | **ISO/IEC 27701:2019 Clause 5.2.1**
+* **Risk Mitigated:** **`R-08`** (Inherent Score `15` -> Residual Score `5` — Generative AI oversharing & ePHI prompt/grounding exposure)
 
-## 1. Assessment Scope & Objectives
-To remediate Risk `R-08` (exposure of unlabeled or overshared ePHI to generative AI assistants), MediCore evaluated Data Security Posture Management (DSPM) for AI in Microsoft Purview across:
-* **Target Repository:** `https://ghunchaas.sharepoint.com/sites/MediCore-Clinical-Results` (and `MediCore-Insurance-Claims`)
-* **Target AI Surface:** Microsoft 365 Copilot and Copilot Chat interactions for scoped MediCore accounts.
+---
 
-## 2. Posture Assessment Findings (`17_DSPM_AI_Posture_Overview.png`)
-* **Baseline AI Exposure Finding:** DSPM for AI identified that prior to sensitivity label enforcement, clinical diagnostic files containing patient MRNs (`MC-4821-903`, `MC-7732-118`) and SSNs were eligible for Microsoft 365 Copilot semantic indexing and prompt grounding if left unlabeled.
-* **Post-Labeling Posture:** Following activation of `MediCore-AutoLabel-Clinical`, all `3` clinical files in `MediCore-Clinical-Results` carry `MediCore-Restricted-ePHI` with AES-256 encryption, restricting AI grounding strictly to authorized rights-holders.
+## 1. DSPM for AI Posture & Oversharing Assessment Summary
+* **Assessment Name:** `MediCore-AI-ePHI-Oversharing-Assessment`
+* **Scope:** SharePoint repositories (`MediCore-Clinical-Results`, `MediCore-Insurance-Claims`) and Exchange Online workloads.
+* **Key Findings & Remediation:**
+  1. Identified sensitive clinical & billing files carrying `MediCore-Restricted-ePHI` (`AES-256`) that could be surfaced in Copilot semantic grounding if accessible to broad user groups.
+  2. Verified strict SharePoint site permissions (restricted to authorized Clinical & Billing security groups; `0` organization-wide "Everyone except external users" links).
+  3. Deployed and synced Purview Data Loss Prevention policy **`MediCore-AI-Copilot-ePHI-Block`** to exclude `MediCore-Restricted-ePHI` labeled files from Microsoft 365 Copilot, Copilot Chat, and Copilot Cowork processing.
 
-## 3. Implemented AI Guardrails & Remediation Links (`18_DSPM_AI_Risk_Remediation.png`)
-1. **Automated Sensitivity Labeling & Encryption:** `MediCore-AutoLabel-Clinical` stamps `MediCore-Restricted-ePHI` (AES-256) onto files matching `MediCore-MRN-Pattern` or `U.S. SSN`.
-2. **AI DLP Prompt Protection Policy (`MediCore-AI-Copilot-ePHI-Block`):** Configured via Purview DSPM for AI / DLP to block Microsoft 365 Copilot from processing or summarizing content labeled `MediCore-Restricted-ePHI`.
-3. **Continuous DSPM for AI Monitoring:** Enabled DSPM for AI posture recommendations and activity auditing to detect oversharing or anomalous AI prompt interactions.
+---
 
-## 4. Architectural Boundary & Compensating Controls (Governance Transparency)
-* **Microsoft Purview DSPM for AI Boundary:** DSPM for AI and Copilot DLP govern **in-tenant Microsoft 365 Copilot and enterprise AI interactions** grounded in Exchange, SharePoint, and OneDrive data.
-* **Shadow / Unsanctioned Web AI Mitigation:** Consumer web-based AI tools (e.g., public chatbots accessed via browser outside M365) are outside Purview Copilot DLP scope and are mitigated through **Microsoft Defender for Endpoint web content filtering (`ISO 27001 Annex A 8.23`)**, browser DLP controls, and MediCore's Acceptable Use Policy (`POL-SEC-001`) prohibiting pasting ePHI into unauthorized external AI websites.
+## 2. Active Copilot DLP Policy Configuration (`MediCore-AI-Copilot-ePHI-Block`)
+
+| Configuration Attribute | Verified Tenant Value |
+|---|---|
+| **Policy Name** | `MediCore-AI-Copilot-ePHI-Block` |
+| **Rule Name** | `Exclude-Restricted-ePHI-From-Copilot` |
+| **Condition** | Sensitivity label = **`MediCore-Restricted-ePHI`** |
+| **Locations** | `Microsoft Copilot, Copilot Chat, and Copilot Cowork - 1 account` (lab scope) |
+| **Policy Mode** | **`On`** (`image_o3ansL.png` / `19_Copilot_DLP_Policy_On.png`) |
+| **Sync Status** | **`Sync completed`** — active and enforced (`image_54mDpG.png` / `20_Copilot_DLP_Policy_Sync_Completed.png`) |
+
+---
+
+## 3. Visual Proof Index (`04_Purview_Remediation/Evidence_Screenshots/`)
+* **`17_DSPM_AI_Posture_Overview.png`** — DSPM for AI posture dashboard and data risk overview.
+* **`18_DSPM_AI_Risk_Remediation.png`** — DSPM for AI oversharing assessment (`MediCore-AI-ePHI-Oversharing-Assessment`) and remediation controls.
+* **`19_Copilot_DLP_Policy_On.png`** — `MediCore-AI-Copilot-ePHI-Block` policy overview (`Rule: Exclude-Restricted-ePHI-From-Copilot`, `Mode: On`).
+* **`20_Copilot_DLP_Policy_Sync_Completed.png`** — `MediCore-AI-Copilot-ePHI-Block` policy sync status (`Sync completed`).
